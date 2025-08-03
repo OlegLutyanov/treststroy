@@ -1,0 +1,607 @@
+html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrestStroy - Частный строительный подряд</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* СБРОС СТИЛЕЙ И БАЗА */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* ШАПКА */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .logo span {
+            color: #e74c3c;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin-left: 30px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: #e74c3c;
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 24px;
+        }
+
+        /* ГЛАВНЫЙ БАННЕР */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop') center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            margin-top: 70px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #c0392b;
+        }
+
+        /* СЕКЦИИ */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .section-title h2::after {
+            content: "";
+            position: absolute;
+            width: 70px;
+            height: 3px;
+            background: #e74c3c;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* УСЛУГИ */
+        .services {
+            background: white;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-card h3 {
+            color: #2c3e50;
+            margin: 20px 0 15px;
+        }
+
+        /* ПОРТФОЛИО */
+        .portfolio {
+            background: #f8f9fa;
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .portfolio-item {
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            height: 300px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        /* ВИДЕО СЕКЦИЯ */
+        .video-section {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            max-width: 800px;
+            margin: 40px auto 0;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* КОНТАКТЫ */
+        .contacts {
+            background: white;
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            color: #2c3e50;
+        }
+
+        .contact-info p {
+            margin: 10px 0;
+            color: #555;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .contact-form textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        /* ИКОНКИ КОНТАКТОВ */
+        .contact-methods {
+            margin-top: 30px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: #e74c3c;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            background: #e74c3c;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        
+        .social-link:hover {
+            background: #c0392b;
+        }
+        
+        .social-link i {
+            margin-right: 8px;
+        }
+
+        /* ФУТЕР */
+        footer {
+            background: #1a252f;
+            color: #ecf0f1;
+            text-align: center;
+            padding: 30px 0;
+        }
+        
+        .footer-contact {
+            margin: 15px 0;
+            font-size: 1.1rem;
+        }
+
+        /* АДАПТИВ */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                background: white;
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                transition: 0.4s;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu li {
+                margin: 15px 0;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+            
+            .video-section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ШАПКА -->
+    <header>
+        <div class="container">
+            <div class="header-inner">
+                <div class="logo">Trest<span>Stroy</span></div>
+                <div class="menu-toggle">☰</div>
+                <ul class="nav-menu">
+                    <li><a href="#services">Услуги</a></li>
+                    <li><a href="#portfolio">Наши работы</a></li>
+                    <li><a href="#video">Видео</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- ГЛАВНЫЙ БАННЕР -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Строительство домов под ключ</h1>
+                <p>Дома из бруса, каркасные и блочные конструкции. Полная смета материалов и работ. Подберем проект под ваш бюджет!</p>
+                <a href="tel:+79011734313" class="btn">Бесплатная консультация</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- УСЛУГИ -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Наши услуги</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Строительство домов</h3>
+                    <p><strong>Дома из бруса:</strong> от проектирования до сдачи под ключ</p>
+                    <p><strong>Каркасные дома:</strong> быстровозводимые, энергоэффективные</p>
+                    <p><strong>Блочные дома:</strong> из газобетона, пеноблоков, керамзитобетона</p>
+                    <p><strong>Подбор проекта:</strong> индивидуальный или типовой под ваш бюджет</p>
+                </div>
+                <div class="service-card">
+                    <h3>Профессиональный прораб</h3>
+                    <p><strong>Контроль качества:</strong> на всех этапах строительства</p>
+                    <p><strong>Организация работ:</strong> согласование сроков и этапов</p>
+                    <p><strong>Решение проблем:</strong> оперативное устранение неполадок</p>
+                    <p><strong>Взаимодействие:</strong> с поставщиками и субподрядчиками</p>
+                </div>
+                <div class="service-card">
+                    <h3>Комплексные решения</h3>
+                    <p><strong>Составление сметы:</strong> полный расчет материалов и работ</p>
+                    <p><strong>Авторский надзор:</strong> контроль соответствия проекту</p>
+                    <p><strong>Отделочные работы:</strong> внутренняя и внешняя отделка</p>
+                    <p><strong>Гарантия:</strong> на все виды работ до 10 лет</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПОРТФОЛИО -->
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <div class="section-title">
+                <h2>Наши работы</h2>
+                <p>Реализованные проекты строительства домов</p>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <img src="https://sun9-80.userapi.com/impg/6kCQ7VXGdL3zW3f7Q7d2J7M6t3Z7Q9Q9X9Z9ZQ/9Q9Z9Q9Z9Q.jpg?size=1024x768&quality=95&sign=9a9b9c9d9e9f0a1b2c3d4e5f6a7b8c9d&type=album" alt="Дом из бруса">
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://sun9-80.userapi.com/impg/7kCQ7VXGdL3zW3f7Q7d2J7M6t3Z7Q9Q9X9Z9ZQ/9Q9Z9Q9Z9Q.jpg?size=1024x768&quality=95&sign=9a9b9c9d9e9f0a1b2c3d4e5f6a7b8c9d&type=album" alt="Каркасный дом">
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://sun9-80.userapi.com/impg/8kCQ7VXGdL3zW3f7Q7d2J7M6t3Z7Q9Q9X9Z9ZQ/9Q9Z9Q9Z9Q.jpg?size=1024x768&quality=95&sign=9a9b9c9d9e9f0a1b2c3d4e5f6a7b8c9d&type=album" alt="Блочный дом">
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://sun9-80.userapi.com/impg/9kCQ7VXGdL3zW3f7Q7d2J7M6t3Z7Q9Q9X9Z9ZQ/9Q9Z9Q9Z9Q.jpg?size=1024x768&quality=95&sign=9a9b9c9d9e9f0a1b2c3d4e5f6a7b8c9d&type=album" alt="Интерьер">
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://sun9-80.userapi.com/impg/10kCQ7VXGdL3zW3f7Q7d2J7M6t3Z7Q9Q9X9Z9ZQ/9Q9Z9Q9Z9Q.jpg?size=1024x768&quality=95&sign=9a9b9c9d9e9f0a1b2c3d4e5f6a7b8c9d&type=album" alt="Строительный процесс">
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://sun9-80.userapi.com/impg/11kCQ7VXGdL3zW3f7Q7d2J7M6t3Z7Q9Q9X9Z9ZQ/9Q9Z9Q9Z9Q.jpg?size=1024x768&quality=95&sign=9a9b9c9d9e9f0a1b2c3d4e5f6a7b8c9d&type=album" alt="Готовый проект">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ВИДЕО СЕКЦИЯ -->
+    <section id="video" class="video-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Наше видео</h2>
+                <p>Процесс строительства и готовые проекты</p>
+            </div>
+            <div class="video-container">
+                <iframe src="https://vk.com/video_ext.php?oid=-107675497&id=456239067&hash=e76a9308b5d6876aaa" 
+                        allowfullscreen></iframe>
+            </div>
+            <div style="margin-top: 30px;">
+                <a href="https://m.vk.com/treststroy76ru" target="_blank" class="btn">
+                    <i class="fab fa-vk"></i> Больше видео в нашей группе VK
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- КОНТАКТЫ -->
+    <section id="contacts" class="contacts">
+        <div class="container">
+            <div class="section-title">
+                <h2>Контакты</h2>
+                <p>Свяжитесь с нами для расчета стоимости</p>
+            </div>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>Наши контакты</h3>
+                    
+                    <div class="contact-methods">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Телефон</h4>
+                                <p><a href="tel:+79011734313" style="color: #e74c3c; text-decoration: none; font-weight: 600;">+7 (901) 173-43-13</a></p>
+                                <p>Олег Юрьевич</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Адрес</h4>
+                                <p>г. Москва, ул. Строителей, 15</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4>Часы работы</h4>
+                                <p>Пн-Пт: 9:00-18:00</p>
+                                <p>Сб: 10:00-15:00</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="https://m.vk.com/treststroy76ru?from=groups" target="_blank" class="social-link">
+                            <i class="fab fa-vk"></i> Группа VK
+                        </a>
+                        <a href="https://www.youtube.com/@treststroy7669" target="_blank" class="social-link">
+                            <i class="fab fa-youtube"></i> YouTube канал
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Заказать расчет</h3>
+                    <form>
+                        <input type="text" placeholder="Ваше имя" required>
+                        <input type="tel" placeholder="Ваш телефон" required>
+                        <select style="width: 100%; padding: 12px; margin-bottom: 20px; border: 1px solid #ddd; border-radius: 5px; font-size: 16px;">
+                            <option value="">Выберите тип дома</option>
+                            <option value="brick">Дом из бруса</option>
+                            <option value="frame">Каркасный дом</option>
+                            <option value="block">Блочный дом</option>
+                            <option value="other">Другое</option>
+                        </select>
+                        <textarea placeholder="Ваши пожелания и комментарии"></textarea>
+                        <button type="submit" class="btn">Получить смету</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ФУТЕР -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Частный строительный подряд "TrestStroy". Все права защищены.</p>
+            <div class="footer-contact">
+                <a href="tel:+79011734313" style="color: #ecf0f1; text-decoration: none;">
+                    <i class="fas fa-phone-alt"></i> +7 (901) 173-43-13 (Олег Юрьевич)
+                </a>
+            </div>
+            <div style="margin-top: 15px;">
+                <a href="https://m.vk.com/treststroy76ru?from=groups" target="_blank" style="color: #ecf0f1; margin: 0 10px; font-size: 24px;">
+                    <i class="fab fa-vk"></i>
+                </a>
+                <a href="https://www.youtube.com/@treststroy7669" target="_blank" style="color: #ecf0f1; margin: 0 10px; font-size: 24px;">
+                    <i class="fab fa-youtube"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Мобильное меню
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Плавная прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                navMenu.classList.remove('active');
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Фиксация шапки при прокрутке
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            header.classList.toggle('sticky', window.scrollY > 0);
+        });
+    </script>
+</body>
+</html>
